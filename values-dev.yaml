@@ -8,11 +8,11 @@ replicaCount: 2
 
 # This sets the container image more information can be found here: https://kubernetes.io/docs/concepts/containers/images/
 image:
-  repository: 759449706669.dkr.ecr.us-west-2.amazonaws.com/dev22/spring
+  repository: 881746719464.dkr.ecr.us-east-1.amazonaws.com/dev22/spring
   # This sets the pull policy for images.
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "v7"
+  tag: "v3"
 
 # This is for the secretes for pulling an image from a private repository more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
 imagePullSecrets: ["name":"regcred"]
