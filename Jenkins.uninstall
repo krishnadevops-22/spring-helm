@@ -1,0 +1,44 @@
+
+pipeline {
+    agent any
+
+    environment {
+        RELEASE_NAME = 'springapp'
+        NAMESPACE = 'springapp'
+    }
+
+    stages {
+        stage('Check Helm') {
+            steps {
+                sh 'helm version'
+                sh 'kubectl get nodes'
+            }
+        }
+
+        stage('Check Release') {
+            steps {
+                sh '''
+                    helm list -n ${NAMESPACE}
+                '''
+            }
+        }
+
+        stage('Uninstall Helm Release') {
+            steps {
+                sh '''
+                    helm uninstall ${RELEASE_NAME} \
+                    -n ${NAMESPACE}
+                '''
+            }
+        }
+
+        stage('Verify Deletion') {
+            steps {
+                sh '''
+                    helm list -n ${NAMESPACE}
+                    kubectl get all -n ${NAMESPACE}
+                '''
+            }
+        }
+    }
+}
