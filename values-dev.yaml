@@ -68,10 +68,10 @@ ingress:
     alb.ingress.kubernetes.io/load-balancer-name: testing-ingress-dns
     alb.ingress.kubernetes.io/healthcheck-port: '8080'
     alb.ingress.kubernetes.io/healthcheck-path: /api/v1/employees
-  hosts:
-    - host: devops-eks-backend.smxgroups.com
+      # hosts:
+      #- host: devops-eks-backend.smxgroups.com
       paths:
-        - path: /api/v1
+        - path: /
           pathType: Prefix
          #pathType: ImplementationSpecific
   tls: []
