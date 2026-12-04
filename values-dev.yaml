@@ -70,9 +70,9 @@ ingress:
     alb.ingress.kubernetes.io/healthcheck-path: /api/v1/employees
       # hosts:
       #- host: devops-eks-backend.smxgroups.com
-      paths:
-        - path: /
-          pathType: Prefix
+      # paths:
+      # - path: /
+      #   pathType: Prefix
          #pathType: ImplementationSpecific
   tls: []
   #  - secretName: chart-example-tls
